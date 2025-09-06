@@ -1,0 +1,15 @@
+﻿@model EvaluaciónII.Models.User
+
+<h1>Detalles del Usuario</h1>
+
+<div>
+    <p><strong>Nombre:</strong> @Model.Name.First @Model.Name.Last</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Género:</strong> @Model.Gender</p>
+    <p><strong>Ubicación:</strong> @Model.Location</p>
+    <p><strong>Nacionalidad:</strong> @Model.Nat</p>
+    <p><strong>Teléfono:</strong> @Model.Phone</p>
+    <p><strong>Imagen:</strong> <img src="@Model.Picture" alt="Imagen de usuario" width="100" /></p>
+</div>
+
+<a href="@Url.Action("Index", "User")">Volver a la lista</a>

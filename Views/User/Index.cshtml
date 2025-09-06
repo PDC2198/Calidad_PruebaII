@@ -1,0 +1,45 @@
+﻿@model EvaluaciónII.Models.User[]
+
+<h1>Usuarios</h1>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Género</th>
+                <th>Correo</th>
+                <th>Imagen</th>
+                <th>Ver Detalles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Name.First @user.Name.Last</td>
+                    <td>@user.Gender</td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.Picture != null && !string.IsNullOrEmpty(user.Picture.Large))
+                        {
+                            <img src="@user.Picture.Large" alt="Imagen de @user.Name.First" width="50" />
+                        }
+                        else
+                        {
+                            <span>No disponible</span>
+                        }
+                    </td>
+                    <td><a href="@Url.Action("Details", "User", new { email = user.Email })">Detalles</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">
+        No se encontraron usuarios para mostrar.
+    </div>
+}
